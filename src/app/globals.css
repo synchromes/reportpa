@@ -1,0 +1,1899 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html,
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+    max-width: 100vw;
+    position: relative;
+  }
+  
+  #__next {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* Glass morphism effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Animated background */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  z-index: -1;
+}
+
+/* Theme Backgrounds */
+:root,
+html.light {
+  --bg-gradient-from: #f8fafc;
+  --bg-gradient-via: #e0e7ff;
+  --bg-gradient-to: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+  --bg-gradient-from: #0f172a;
+  --bg-gradient-via: #5b21b6;
+  --bg-gradient-to: #0f172a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.2);
+}
+
+html.minimalist {
+  --bg-gradient-from: #fafafa;
+  --bg-gradient-via: #f5f5f5;
+  --bg-gradient-to: #fafafa;
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-border: rgba(0, 0, 0, 0.08);
+}
+
+html.tvri {
+  --bg-gradient-from: #1b365d;
+  --bg-gradient-via: #2c4f7c;
+  --bg-gradient-to: #1b365d;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --card-border: rgba(255, 255, 255, 0.3);
+}
+
+/* Apply theme backgrounds */
+html.light body,
+html.light .min-h-screen {
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-via) 50%, var(--bg-gradient-to) 100%) !important;
+}
+
+html.dark body,
+html.dark .min-h-screen {
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-via) 50%, var(--bg-gradient-to) 100%) !important;
+}
+
+html.minimalist body,
+html.minimalist .min-h-screen {
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-via) 50%, var(--bg-gradient-to) 100%) !important;
+}
+
+html.tvri body,
+html.tvri .min-h-screen {
+  background: linear-gradient(135deg, var(--bg-gradient-from) 0%, var(--bg-gradient-via) 35%, var(--bg-gradient-to) 100%) !important;
+}
+
+/* Theme-specific text colors */
+html.light .text-white,
+html.light h1,
+html.light h2,
+html.light h3,
+html.light label,
+html.light .text-blue-300,
+html.light .text-blue-400,
+html.light .text-purple-300,
+html.light .text-indigo-300 {
+  color: var(--text-primary) !important;
+}
+
+html.light .text-white\/70,
+html.light .text-white\/60,
+html.light .text-white\/50,
+html.light .text-blue-200\/70,
+html.light .text-white\/80 {
+  color: var(--text-secondary) !important;
+}
+
+html.minimalist .text-white,
+html.minimalist h1,
+html.minimalist h2,
+html.minimalist h3,
+html.minimalist label,
+html.minimalist .text-blue-300,
+html.minimalist .text-blue-400,
+html.minimalist .text-purple-300,
+html.minimalist .text-indigo-300 {
+  color: var(--text-primary) !important;
+}
+
+html.minimalist .text-white\/70,
+html.minimalist .text-white\/60,
+html.minimalist .text-white\/50,
+html.minimalist .text-blue-200\/70,
+html.minimalist .text-white\/80 {
+  color: var(--text-secondary) !important;
+}
+
+/* Glass card theme adjustments */
+html.light .glass-card,
+html.minimalist .glass-card {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+html.tvri .glass-card {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  backdrop-filter: blur(30px) !important;
+}
+
+/* ============================
+   COMPREHENSIVE BUTTON FIXES
+   ============================ */
+
+/* All buttons get proper styling */
+html.light button,
+html.light .bg-blue-500,
+html.light .bg-green-500,
+html.light .bg-purple-500,
+html.light .bg-indigo-500 {
+  opacity: 1 !important;
+}
+
+/* Button variant: default (primary) */
+html.light button[class*="bg-primary"],
+html.light .bg-primary {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  border: 1px solid #2563eb !important;
+}
+
+html.light button[class*="bg-primary"]:hover,
+html.light .bg-primary:hover {
+  background-color: #2563eb !important;
+}
+
+/* Button variant: destructive */
+html.light button[class*="bg-destructive"],
+html.light .bg-destructive {
+  background-color: #ef4444 !important;
+  color: white !important;
+  border: 1px solid #dc2626 !important;
+}
+
+html.light button[class*="bg-destructive"]:hover,
+html.light .bg-destructive:hover {
+  background-color: #dc2626 !important;
+}
+
+/* Button variant: secondary */
+html.light button[class*="bg-secondary"],
+html.light .bg-secondary {
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+html.light button[class*="bg-secondary"]:hover,
+html.light .bg-secondary:hover {
+  background-color: #cbd5e1 !important;
+}
+
+/* Button with custom blue colors */
+html.light button.bg-blue-500,
+html.light .bg-blue-500 {
+  background-color: rgb(59 130 246) !important;
+  color: white !important;
+  border: 1px solid rgb(37 99 235) !important;
+}
+
+html.light button.bg-blue-600,
+html.light .bg-blue-600 {
+  background-color: rgb(37 99 235) !important;
+  color: white !important;
+  border: 1px solid rgb(29 78 216) !important;
+}
+
+html.light .hover\:bg-blue-600:hover {
+  background-color: rgb(37 99 235) !important;
+}
+
+html.light .hover\:bg-blue-700:hover {
+  background-color: rgb(29 78 216) !important;
+}
+
+/* Button with custom green colors */
+html.light button.bg-green-500,
+html.light .bg-green-500 {
+  background-color: rgb(34 197 94) !important;
+  color: white !important;
+  border: 1px solid rgb(22 163 74) !important;
+}
+
+html.light button.bg-green-600,
+html.light .bg-green-600 {
+  background-color: rgb(22 163 74) !important;
+  color: white !important;
+  border: 1px solid rgb(21 128 61) !important;
+}
+
+html.light .hover\:bg-green-600:hover {
+  background-color: rgb(22 163 74) !important;
+}
+
+/* Button with custom purple colors */
+html.light button.bg-purple-500,
+html.light .bg-purple-500 {
+  background-color: rgb(168 85 247) !important;
+  color: white !important;
+  border: 1px solid rgb(147 51 234) !important;
+}
+
+html.light button.bg-purple-600,
+html.light .bg-purple-600 {
+  background-color: rgb(147 51 234) !important;
+  color: white !important;
+  border: 1px solid rgb(126 34 206) !important;
+}
+
+html.light .hover\:bg-purple-600:hover {
+  background-color: rgb(147 51 234) !important;
+}
+
+/* Button with custom red colors */
+html.light button.bg-red-500,
+html.light .bg-red-500 {
+  background-color: rgb(239 68 68) !important;
+  color: white !important;
+  border: 1px solid rgb(220 38 38) !important;
+}
+
+html.light button.bg-red-600,
+html.light .bg-red-600 {
+  background-color: rgb(220 38 38) !important;
+  color: white !important;
+  border: 1px solid rgb(185 28 28) !important;
+}
+
+html.light .hover\:bg-red-600:hover {
+  background-color: rgb(220 38 38) !important;
+}
+
+/* Button with custom indigo colors */
+html.light button.bg-indigo-500,
+html.light .bg-indigo-500 {
+  background-color: rgb(99 102 241) !important;
+  color: white !important;
+  border: 1px solid rgb(79 70 229) !important;
+}
+
+html.light button.bg-indigo-600,
+html.light .bg-indigo-600 {
+  background-color: rgb(79 70 229) !important;
+  color: white !important;
+  border: 1px solid rgb(67 56 202) !important;
+}
+
+html.light .hover\:bg-indigo-600:hover {
+  background-color: rgb(79 70 229) !important;
+}
+
+/* Button with custom yellow colors */
+html.light button.bg-yellow-500,
+html.light .bg-yellow-500 {
+  background-color: rgb(234 179 8) !important;
+  color: white !important;
+  border: 1px solid rgb(202 138 4) !important;
+}
+
+html.light .hover\:bg-yellow-600:hover {
+  background-color: rgb(202 138 4) !important;
+}
+
+/* Button with bg-white/10 - THE PROBLEM BUTTON! */
+html.light button.bg-white\/10,
+html.light .bg-white\/10:is(button, [role="button"], a.inline-flex) {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+html.light button.bg-white\/5,
+html.light .bg-white\/5:is(button, [role="button"], a.inline-flex) {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Hover states for bg-white buttons */
+html.light button.bg-white\/10:hover,
+html.light .bg-white\/10:is(button, [role="button"], a.inline-flex):hover,
+html.light .hover\:bg-white\/20:hover {
+  background-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .hover\:bg-white\/15:hover {
+  background-color: rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Button with text-white class in light theme */
+html.light button.text-white,
+html.light a.text-white:is(.inline-flex, [class*="Button"]) {
+  /* Only override if button has ghost/transparent background */
+  &:not([class*="bg-blue"]):not([class*="bg-green"]):not([class*="bg-red"]):not([class*="bg-purple"]):not([class*="bg-indigo"]):not([class*="bg-yellow"]) {
+    color: #1e293b !important;
+  }
+}
+
+/* Button variant: outline with border-white */
+html.light button.border-white\/20,
+html.light button.border-white\/30 {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+  background-color: rgba(0, 0, 0, 0.03) !important;
+  color: #1e293b !important;
+}
+
+html.light button.border-white\/20:hover,
+html.light button.border-white\/30:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Button variant: ghost */
+html.light button:is([class*="variant-ghost"], .ghost) {
+  color: #1e293b;
+  background: transparent;
+}
+
+html.light button:is([class*="variant-ghost"], .ghost):hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+}
+
+/* Button variant: link */
+html.light button:is([class*="variant-link"], .link) {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-decoration-color: rgba(59, 130, 246, 0.4);
+}
+
+html.light button:is([class*="variant-link"], .link):hover {
+  color: #2563eb;
+  text-decoration-color: #2563eb;
+}
+
+/* Disabled button states */
+html.light button:disabled,
+html.light button[disabled] {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(30%);
+}
+
+/* Glass card styling */
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ============================
+   MINIMALIST THEME BUTTONS
+   ============================ */
+
+/* All buttons get proper styling */
+html.minimalist button,
+html.minimalist .bg-blue-500,
+html.minimalist .bg-green-500,
+html.minimalist .bg-purple-500,
+html.minimalist .bg-indigo-500 {
+  opacity: 1 !important;
+}
+
+/* Button variant: default (primary) */
+html.minimalist button[class*="bg-primary"],
+html.minimalist .bg-primary {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  border: 1px solid #2563eb !important;
+}
+
+html.minimalist button[class*="bg-primary"]:hover,
+html.minimalist .bg-primary:hover {
+  background-color: #2563eb !important;
+}
+
+/* Button variant: destructive */
+html.minimalist button[class*="bg-destructive"],
+html.minimalist .bg-destructive {
+  background-color: #ef4444 !important;
+  color: white !important;
+  border: 1px solid #dc2626 !important;
+}
+
+html.minimalist button[class*="bg-destructive"]:hover,
+html.minimalist .bg-destructive:hover {
+  background-color: #dc2626 !important;
+}
+
+/* Button variant: secondary */
+html.minimalist button[class*="bg-secondary"],
+html.minimalist .bg-secondary {
+  background-color: #f5f5f5 !important;
+  color: #171717 !important;
+  border: 1px solid #e5e5e5 !important;
+}
+
+html.minimalist button[class*="bg-secondary"]:hover,
+html.minimalist .bg-secondary:hover {
+  background-color: #e5e5e5 !important;
+}
+
+/* Button with custom blue colors */
+html.minimalist button.bg-blue-500,
+html.minimalist .bg-blue-500 {
+  background-color: rgb(59 130 246) !important;
+  color: white !important;
+  border: 1px solid rgb(37 99 235) !important;
+}
+
+html.minimalist button.bg-blue-600,
+html.minimalist .bg-blue-600 {
+  background-color: rgb(37 99 235) !important;
+  color: white !important;
+  border: 1px solid rgb(29 78 216) !important;
+}
+
+html.minimalist .hover\:bg-blue-600:hover {
+  background-color: rgb(37 99 235) !important;
+}
+
+html.minimalist .hover\:bg-blue-700:hover {
+  background-color: rgb(29 78 216) !important;
+}
+
+/* Button with custom green colors */
+html.minimalist button.bg-green-500,
+html.minimalist .bg-green-500 {
+  background-color: rgb(34 197 94) !important;
+  color: white !important;
+  border: 1px solid rgb(22 163 74) !important;
+}
+
+html.minimalist button.bg-green-600,
+html.minimalist .bg-green-600 {
+  background-color: rgb(22 163 74) !important;
+  color: white !important;
+  border: 1px solid rgb(21 128 61) !important;
+}
+
+html.minimalist .hover\:bg-green-600:hover {
+  background-color: rgb(22 163 74) !important;
+}
+
+/* Button with custom purple colors */
+html.minimalist button.bg-purple-500,
+html.minimalist .bg-purple-500 {
+  background-color: rgb(168 85 247) !important;
+  color: white !important;
+  border: 1px solid rgb(147 51 234) !important;
+}
+
+html.minimalist button.bg-purple-600,
+html.minimalist .bg-purple-600 {
+  background-color: rgb(147 51 234) !important;
+  color: white !important;
+  border: 1px solid rgb(126 34 206) !important;
+}
+
+html.minimalist .hover\:bg-purple-600:hover {
+  background-color: rgb(147 51 234) !important;
+}
+
+/* Button with custom red colors */
+html.minimalist button.bg-red-500,
+html.minimalist .bg-red-500 {
+  background-color: rgb(239 68 68) !important;
+  color: white !important;
+  border: 1px solid rgb(220 38 38) !important;
+}
+
+html.minimalist button.bg-red-600,
+html.minimalist .bg-red-600 {
+  background-color: rgb(220 38 38) !important;
+  color: white !important;
+  border: 1px solid rgb(185 28 28) !important;
+}
+
+html.minimalist .hover\:bg-red-600:hover {
+  background-color: rgb(220 38 38) !important;
+}
+
+/* Button with custom indigo colors */
+html.minimalist button.bg-indigo-500,
+html.minimalist .bg-indigo-500 {
+  background-color: rgb(99 102 241) !important;
+  color: white !important;
+  border: 1px solid rgb(79 70 229) !important;
+}
+
+html.minimalist button.bg-indigo-600,
+html.minimalist .bg-indigo-600 {
+  background-color: rgb(79 70 229) !important;
+  color: white !important;
+  border: 1px solid rgb(67 56 202) !important;
+}
+
+html.minimalist .hover\:bg-indigo-600:hover {
+  background-color: rgb(79 70 229) !important;
+}
+
+/* Button with custom yellow colors */
+html.minimalist button.bg-yellow-500,
+html.minimalist .bg-yellow-500 {
+  background-color: rgb(234 179 8) !important;
+  color: white !important;
+  border: 1px solid rgb(202 138 4) !important;
+}
+
+html.minimalist .hover\:bg-yellow-600:hover {
+  background-color: rgb(202 138 4) !important;
+}
+
+/* Button with bg-white/10 - THE PROBLEM BUTTON! */
+html.minimalist button.bg-white\/10,
+html.minimalist .bg-white\/10:is(button, [role="button"], a.inline-flex) {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: #171717 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+
+html.minimalist button.bg-white\/5,
+html.minimalist .bg-white\/5:is(button, [role="button"], a.inline-flex) {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+  color: #171717 !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Hover states for bg-white buttons */
+html.minimalist button.bg-white\/10:hover,
+html.minimalist .bg-white\/10:is(button, [role="button"], a.inline-flex):hover,
+html.minimalist .hover\:bg-white\/20:hover {
+  background-color: rgba(0, 0, 0, 0.10) !important;
+}
+
+html.minimalist .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.minimalist .hover\:bg-white\/15:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Button with text-white class in minimalist theme */
+html.minimalist button.text-white,
+html.minimalist a.text-white:is(.inline-flex, [class*="Button"]) {
+  /* Only override if button has ghost/transparent background */
+  &:not([class*="bg-blue"]):not([class*="bg-green"]):not([class*="bg-red"]):not([class*="bg-purple"]):not([class*="bg-indigo"]):not([class*="bg-yellow"]) {
+    color: #171717 !important;
+  }
+}
+
+/* Button variant: outline with border-white */
+html.minimalist button.border-white\/20,
+html.minimalist button.border-white\/30 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(0, 0, 0, 0.02) !important;
+  color: #171717 !important;
+}
+
+html.minimalist button.border-white\/20:hover,
+html.minimalist button.border-white\/30:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Button variant: ghost */
+html.minimalist button:is([class*="variant-ghost"], .ghost) {
+  color: #171717;
+  background: transparent;
+}
+
+html.minimalist button:is([class*="variant-ghost"], .ghost):hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: #0a0a0a;
+}
+
+/* Button variant: link */
+html.minimalist button:is([class*="variant-link"], .link) {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-decoration-color: rgba(59, 130, 246, 0.3);
+}
+
+html.minimalist button:is([class*="variant-link"], .link):hover {
+  color: #2563eb;
+  text-decoration-color: #2563eb;
+}
+
+/* Disabled button states */
+html.minimalist button:disabled,
+html.minimalist button[disabled] {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(40%);
+}
+
+/* Glass card styling */
+html.minimalist .glass-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 2px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Chart/Graph fixes for light themes */
+html.light .recharts-surface,
+html.light .recharts-wrapper {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .recharts-cartesian-grid-horizontal line,
+html.light .recharts-cartesian-grid-vertical line {
+  stroke: rgba(0, 0, 0, 0.1) !important;
+}
+
+html.light .recharts-text {
+  fill: var(--text-primary) !important;
+}
+
+html.light .recharts-layer.recharts-line {
+  stroke-width: 3 !important;
+}
+
+html.light .recharts-tooltip-wrapper {
+  background: white !important;
+  border: 2px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Minimalist theme charts */
+html.minimalist .recharts-surface,
+html.minimalist .recharts-wrapper {
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+html.minimalist .recharts-cartesian-grid-horizontal line,
+html.minimalist .recharts-cartesian-grid-vertical line {
+  stroke: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.minimalist .recharts-text {
+  fill: var(--text-primary) !important;
+}
+
+html.minimalist .recharts-layer.recharts-line {
+  stroke-width: 3 !important;
+}
+
+html.minimalist .recharts-tooltip-wrapper {
+  background: white !important;
+  border: 2px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease;
+}
+
+/* ========================================
+   COMPREHENSIVE THEME SYSTEM OPTIMIZATION
+   ======================================== */
+
+/* ============================
+   1. THEME SELECTOR DROPDOWN
+   ============================ */
+
+/* Dark & TVRI Themes - Original styling */
+html.dark .theme-dropdown,
+html.tvri .theme-dropdown {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+html.dark .theme-dropdown-header,
+html.tvri .theme-dropdown-header {
+  color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .theme-dropdown-item,
+html.tvri .theme-dropdown-item {
+  color: white;
+}
+
+html.dark .theme-dropdown-item:hover,
+html.tvri .theme-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .theme-dropdown-item-active,
+html.tvri .theme-dropdown-item-active {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #93c5fd !important;
+}
+
+html.dark .theme-dropdown-item-active svg,
+html.tvri .theme-dropdown-item-active svg {
+  color: #93c5fd !important;
+}
+
+/* Light & Minimalist Themes - Optimized for visibility */
+html.light .theme-dropdown,
+html.minimalist .theme-dropdown {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+html.light .theme-dropdown-header,
+html.minimalist .theme-dropdown-header {
+  color: #64748b;
+  border-color: rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+}
+
+html.light .theme-dropdown-item,
+html.minimalist .theme-dropdown-item {
+  color: #1e293b;
+}
+
+html.light .theme-dropdown-item:hover,
+html.minimalist .theme-dropdown-item:hover {
+  background: rgba(59, 130, 246, 0.08);
+  color: #1e40af;
+}
+
+html.light .theme-dropdown-item-active,
+html.minimalist .theme-dropdown-item-active {
+  background: rgba(59, 130, 246, 0.15) !important;
+  color: #1e40af !important;
+  font-weight: 600;
+}
+
+html.light .theme-dropdown-item-active svg,
+html.minimalist .theme-dropdown-item-active svg {
+  color: #3b82f6 !important;
+}
+
+/* ============================
+   2. INPUT FIELDS
+   ============================ */
+
+/* Light & Minimalist Input Fields */
+html.light input[type="text"],
+html.light input[type="email"],
+html.light input[type="password"],
+html.light input[type="number"],
+html.light input[type="search"],
+html.light input[type="tel"],
+html.light input[type="url"],
+html.light input[type="date"],
+html.light input[type="time"],
+html.light input[type="datetime-local"],
+html.light textarea,
+html.minimalist input[type="text"],
+html.minimalist input[type="email"],
+html.minimalist input[type="password"],
+html.minimalist input[type="number"],
+html.minimalist input[type="search"],
+html.minimalist input[type="tel"],
+html.minimalist input[type="url"],
+html.minimalist input[type="date"],
+html.minimalist input[type="time"],
+html.minimalist input[type="datetime-local"],
+html.minimalist textarea {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+html.light input::placeholder,
+html.minimalist input::placeholder,
+html.light textarea::placeholder,
+html.minimalist textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.light input:hover,
+html.minimalist input:hover,
+html.light textarea:hover,
+html.minimalist textarea:hover {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+html.light input:focus,
+html.minimalist input:focus,
+html.light textarea:focus,
+html.minimalist textarea:focus {
+  border-color: #3b82f6 !important;
+  background: white !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+html.light input:disabled,
+html.minimalist input:disabled,
+html.light textarea:disabled,
+html.minimalist textarea:disabled {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #94a3b8 !important;
+  cursor: not-allowed;
+}
+
+/* File input styling */
+html.light input[type="file"],
+html.minimalist input[type="file"] {
+  color: #1e293b !important;
+}
+
+html.light input[type="file"]::file-selector-button,
+html.minimalist input[type="file"]::file-selector-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  margin-right: 1rem;
+  cursor: pointer;
+}
+
+html.light input[type="file"]::file-selector-button:hover,
+html.minimalist input[type="file"]::file-selector-button:hover {
+  background: #2563eb;
+}
+
+/* ============================
+   3. SELECT DROPDOWNS
+   ============================ */
+
+html.light select,
+html.minimalist select {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+html.light select:hover,
+html.minimalist select:hover {
+  border-color: rgba(0, 0, 0, 0.25) !important;
+  background: white !important;
+}
+
+html.light select:focus,
+html.minimalist select:focus {
+  border-color: #3b82f6 !important;
+  background: white !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+html.light select option,
+html.minimalist select option {
+  background: white;
+  color: #1e293b;
+  padding: 0.5rem;
+}
+
+html.light select option:checked,
+html.minimalist select option:checked {
+  background: #3b82f6;
+  color: white;
+}
+
+/* ChevronDown icon in select */
+html.light select + svg,
+html.minimalist select + svg {
+  color: #64748b !important;
+}
+
+/* ============================
+   4. DIALOG / MODAL
+   ============================ */
+
+html.light .glass-card[class*="Dialog"],
+html.light [class*="dialog"],
+html.minimalist .glass-card[class*="Dialog"],
+html.minimalist [class*="dialog"] {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 2px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Dialog text colors */
+html.light .glass-card h2,
+html.light .glass-card h3,
+html.minimalist .glass-card h2,
+html.minimalist .glass-card h3 {
+  color: #1e293b !important;
+}
+
+html.light .glass-card p,
+html.minimalist .glass-card p {
+  color: #475569 !important;
+}
+
+/* Dialog close button */
+html.light .glass-card button svg,
+html.minimalist .glass-card button svg {
+  color: #64748b !important;
+}
+
+html.light .glass-card button:hover svg,
+html.minimalist .glass-card button:hover svg {
+  color: #1e293b !important;
+}
+
+/* ============================
+   5. BADGE COMPONENTS
+   ============================ */
+
+html.light .inline-flex.items-center.rounded-full,
+html.minimalist .inline-flex.items-center.rounded-full {
+  /* Success badges */
+  &.bg-green-500 {
+    background: #22c55e !important;
+    color: white !important;
+    border: 1px solid #16a34a;
+  }
+
+  /* Danger/Destructive badges */
+  &.bg-red-500 {
+    background: #ef4444 !important;
+    color: white !important;
+    border: 1px solid #dc2626;
+  }
+
+  /* Warning badges */
+  &.bg-yellow-500 {
+    background: #eab308 !important;
+    color: white !important;
+    border: 1px solid #ca8a04;
+  }
+
+  /* Primary badges */
+  &.bg-primary,
+  &.bg-blue-500 {
+    background: #3b82f6 !important;
+    color: white !important;
+    border: 1px solid #2563eb;
+  }
+}
+
+/* Outline badges */
+html.light .inline-flex.items-center.rounded-full.border-white\/30,
+html.minimalist .inline-flex.items-center.rounded-full.border-white\/30 {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+  color: #475569 !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Inactive badges */
+html.light .bg-red-500\/20,
+html.minimalist .bg-red-500\/20 {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.3) !important;
+}
+
+/* ============================
+   6. TABLE COMPONENTS
+   ============================ */
+
+html.light table,
+html.minimalist table {
+  color: #1e293b;
+}
+
+html.light th,
+html.minimalist th {
+  color: #475569 !important;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.02);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+html.light td,
+html.minimalist td {
+  color: #1e293b !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light tr:hover,
+html.minimalist tr:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+}
+
+html.light tbody tr:last-child td,
+html.minimalist tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================
+   7. TOAST NOTIFICATIONS
+   ============================ */
+
+/* Toast container for light themes */
+html.light [data-hot-toast],
+html.minimalist [data-hot-toast] {
+  background: white !important;
+  color: #1e293b !important;
+  border: 2px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Toast text */
+html.light [data-hot-toast] div,
+html.minimalist [data-hot-toast] div {
+  color: #1e293b !important;
+}
+
+/* Toast buttons */
+html.light [data-hot-toast] button,
+html.minimalist [data-hot-toast] button {
+  color: #1e293b !important;
+}
+
+html.light [data-hot-toast] button.bg-white\/10,
+html.minimalist [data-hot-toast] button.bg-white\/10 {
+  background: rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+html.light [data-hot-toast] button.bg-white\/10:hover,
+html.minimalist [data-hot-toast] button.bg-white\/10:hover {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+
+html.light [data-hot-toast] button.bg-blue-600,
+html.minimalist [data-hot-toast] button.bg-blue-600 {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+html.light [data-hot-toast] button.bg-blue-600:hover,
+html.minimalist [data-hot-toast] button.bg-blue-600:hover {
+  background: #2563eb !important;
+}
+
+/* Success toast */
+html.light [data-hot-toast][data-type="success"],
+html.minimalist [data-hot-toast][data-type="success"] {
+  border-left: 4px solid #22c55e !important;
+}
+
+/* Error toast */
+html.light [data-hot-toast][data-type="error"],
+html.minimalist [data-hot-toast][data-type="error"] {
+  border-left: 4px solid #ef4444 !important;
+}
+
+/* Loading toast */
+html.light [data-hot-toast][data-type="loading"],
+html.minimalist [data-hot-toast][data-type="loading"] {
+  border-left: 4px solid #3b82f6 !important;
+}
+
+/* ============================
+   8. LABELS
+   ============================ */
+
+html.light label:not(.inline-flex),
+html.minimalist label:not(.inline-flex) {
+  color: #334155 !important;
+  font-weight: 500;
+}
+
+/* ============================
+   9. TABS COMPONENT
+   ============================ */
+
+html.light [role="tablist"] button,
+html.minimalist [role="tablist"] button {
+  color: #64748b;
+  border-bottom: 2px solid transparent;
+}
+
+html.light [role="tablist"] button[data-state="active"],
+html.minimalist [role="tablist"] button[data-state="active"] {
+  color: #3b82f6 !important;
+  border-bottom-color: #3b82f6;
+  font-weight: 600;
+}
+
+html.light [role="tablist"] button:hover,
+html.minimalist [role="tablist"] button:hover {
+  color: #1e293b;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* ============================
+   10. PAGINATION
+   ============================ */
+
+html.light nav[aria-label*="pagination"] button,
+html.minimalist nav[aria-label*="pagination"] button {
+  color: #1e293b;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+html.light nav[aria-label*="pagination"] button:hover:not(:disabled),
+html.minimalist nav[aria-label*="pagination"] button:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+html.light nav[aria-label*="pagination"] button:disabled,
+html.minimalist nav[aria-label*="pagination"] button:disabled {
+  color: #cbd5e1;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ============================
+   11. SWITCH/TOGGLE
+   ============================ */
+
+html.light [role="switch"],
+html.minimalist [role="switch"] {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+html.light [role="switch"][data-state="checked"],
+html.minimalist [role="switch"][data-state="checked"] {
+  background: #3b82f6 !important;
+}
+
+html.light [role="switch"] span,
+html.minimalist [role="switch"] span {
+  background: white;
+}
+
+/* ============================
+   12. SCROLLBAR STYLING
+   ============================ */
+
+html.light ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+html.minimalist ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html.minimalist ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.minimalist ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+html.minimalist ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ============================
+   13. FOCUS STATES
+   ============================ */
+
+html.light *:focus-visible,
+html.minimalist *:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* ============================
+   14. LINK STYLING
+   ============================ */
+
+html.light a:not(.inline-flex):not([class*="Button"]),
+html.minimalist a:not(.inline-flex):not([class*="Button"]) {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-decoration-color: rgba(59, 130, 246, 0.3);
+}
+
+html.light a:not(.inline-flex):not([class*="Button"]):hover,
+html.minimalist a:not(.inline-flex):not([class*="Button"]):hover {
+  color: #2563eb;
+  text-decoration-color: #2563eb;
+}
+
+/* ============================
+   15. CODE/PRE BLOCKS
+   ============================ */
+
+html.light code,
+html.light pre,
+html.minimalist code,
+html.minimalist pre {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1e293b;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  font-family: 'Courier New', monospace;
+}
+
+html.light pre,
+html.minimalist pre {
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+/* ============================
+   16. MULTI-SELECT COMPONENT
+   ============================ */
+
+/* Multi-select container */
+html.light .min-h-10.rounded-md.border,
+html.minimalist .min-h-10.rounded-md.border {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  color: #1e293b !important;
+}
+
+html.light .min-h-10.rounded-md.border:hover,
+html.minimalist .min-h-10.rounded-md.border:hover {
+  background: white !important;
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Multi-select placeholder */
+html.light .min-h-10.rounded-md.border .text-white\/50,
+html.minimalist .min-h-10.rounded-md.border .text-white\/50 {
+  color: #94a3b8 !important;
+}
+
+/* Multi-select selected tags */
+html.light .bg-blue-500\/30,
+html.minimalist .bg-blue-500\/30 {
+  background: rgba(59, 130, 246, 0.15) !important;
+  color: #1e40af !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+html.light .bg-blue-500\/30 svg,
+html.minimalist .bg-blue-500\/30 svg {
+  color: #1e40af !important;
+}
+
+html.light .bg-blue-500\/30 svg:hover,
+html.minimalist .bg-blue-500\/30 svg:hover {
+  color: #dc2626 !important;
+}
+
+/* Multi-select dropdown */
+html.light .absolute.z-10.bg-slate-800,
+html.minimalist .absolute.z-10.bg-slate-800 {
+  background: white !important;
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+html.light .absolute.z-10.bg-slate-800 > div,
+html.minimalist .absolute.z-10.bg-slate-800 > div {
+  color: #1e293b !important;
+}
+
+html.light .absolute.z-10.bg-slate-800 > div:hover,
+html.minimalist .absolute.z-10.bg-slate-800 > div:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+}
+
+html.light .absolute.z-10.bg-slate-800 > div.bg-blue-500\/20,
+html.minimalist .absolute.z-10.bg-slate-800 > div.bg-blue-500\/20 {
+  background: rgba(59, 130, 246, 0.15) !important;
+  font-weight: 500;
+}
+
+/* Multi-select checkboxes */
+html.light input[type="checkbox"],
+html.minimalist input[type="checkbox"] {
+  border-color: rgba(0, 0, 0, 0.3) !important;
+  background: white !important;
+  accent-color: #3b82f6;
+}
+
+html.light input[type="checkbox"]:checked,
+html.minimalist input[type="checkbox"]:checked {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+/* ============================
+   17. CARD HOVER EFFECTS
+   ============================ */
+
+html.light .glass-card:hover,
+html.minimalist .glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s ease;
+}
+
+html.dark .glass-card:hover,
+html.tvri .glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5) !important;
+  transition: all 0.3s ease;
+}
+
+/* ============================
+   18. LOADING STATES
+   ============================ */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+html.light .animate-spin,
+html.minimalist .animate-spin {
+  color: #3b82f6;
+}
+
+/* ============================
+   19. EMPTY STATES
+   ============================ */
+
+html.light .text-white\/60[class*="empty"],
+html.minimalist .text-white\/60[class*="empty"] {
+  color: #64748b !important;
+}
+
+/* ============================
+   20. STATUS INDICATORS
+   ============================ */
+
+/* Online/Active status */
+html.light .bg-green-500,
+html.minimalist .bg-green-500 {
+  background: #22c55e !important;
+}
+
+/* Offline/Inactive status */
+html.light .bg-gray-500,
+html.minimalist .bg-gray-500 {
+  background: #64748b !important;
+}
+
+/* Pending status */
+html.light .bg-yellow-500,
+html.minimalist .bg-yellow-500 {
+  background: #eab308 !important;
+}
+
+/* Status dots with proper colors */
+html.light .w-2.h-2.rounded-full,
+html.minimalist .w-2.h-2.rounded-full {
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ============================
+   21. NAVBAR ENHANCEMENTS
+   ============================ */
+
+/* Navbar in light themes */
+html.light nav.glass-card,
+html.minimalist nav.glass-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Navbar links */
+html.light nav.glass-card a button,
+html.minimalist nav.glass-card a button {
+  color: #1e293b !important;
+}
+
+html.light nav.glass-card a button:hover,
+html.minimalist nav.glass-card a button:hover {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #1e40af !important;
+}
+
+/* Navbar user info */
+html.light nav.glass-card .text-white,
+html.minimalist nav.glass-card .text-white {
+  color: #1e293b !important;
+}
+
+html.light nav.glass-card .text-white\/60,
+html.minimalist nav.glass-card .text-white\/60 {
+  color: #64748b !important;
+}
+
+/* Mobile menu in navbar */
+html.light nav.glass-card .bg-white\/5,
+html.minimalist nav.glass-card .bg-white\/5 {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Navbar menu button icon */
+html.light nav.glass-card svg,
+html.minimalist nav.glass-card svg {
+  color: #1e293b !important;
+}
+
+/* ============================
+   22. STAT CARDS
+   ============================ */
+
+/* Dashboard stat cards numbers */
+html.light .text-2xl,
+html.light .text-3xl,
+html.light .text-4xl,
+html.minimalist .text-2xl,
+html.minimalist .text-3xl,
+html.minimalist .text-4xl {
+  font-weight: 700;
+}
+
+/* Trend indicators */
+html.light .text-green-400,
+html.minimalist .text-green-400 {
+  color: #22c55e !important;
+}
+
+html.light .text-red-400,
+html.minimalist .text-red-400 {
+  color: #ef4444 !important;
+}
+
+/* ============================
+   23. IMAGE GALLERY
+   ============================ */
+
+html.light img,
+html.minimalist img {
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+html.light img:hover,
+html.minimalist img:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+/* ============================
+   24. FORM VALIDATION STATES
+   ============================ */
+
+/* Error state */
+html.light input.border-red-500,
+html.light select.border-red-500,
+html.minimalist input.border-red-500,
+html.minimalist select.border-red-500 {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Success state */
+html.light input.border-green-500,
+html.light select.border-green-500,
+html.minimalist input.border-green-500,
+html.minimalist select.border-green-500 {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1) !important;
+}
+
+/* Error message text */
+html.light .text-red-500,
+html.minimalist .text-red-500 {
+  color: #dc2626 !important;
+}
+
+/* Success message text */
+html.light .text-green-500,
+html.minimalist .text-green-500 {
+  color: #16a34a !important;
+}
+
+/* ============================
+   25. RESPONSIVE IMPROVEMENTS
+   ============================ */
+
+@media (max-width: 640px) {
+  /* Mobile stat cards */
+  html.light .glass-card,
+  html.minimalist .glass-card {
+    padding: 1rem !important;
+  }
+
+  /* Mobile buttons */
+  html.light button,
+  html.minimalist button {
+    min-height: 44px; /* Touch-friendly */
+  }
+
+  /* Mobile inputs */
+  html.light input,
+  html.light select,
+  html.minimalist input,
+  html.minimalist select {
+    min-height: 44px; /* Touch-friendly */
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* ============================
+   26. ACTIVITY LOG PAGE FIXES
+   ============================ */
+
+/* Activity Log search input */
+html.light input[placeholder*="Cari aktivitas"],
+html.minimalist input[placeholder*="Cari aktivitas"] {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  color: #1e293b !important;
+}
+
+html.light input[placeholder*="Cari aktivitas"]::placeholder,
+html.minimalist input[placeholder*="Cari aktivitas"]::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* Activity log cards background */
+html.light .bg-white\/5.border-white\/10,
+html.minimalist .bg-white\/5.border-white\/10 {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Activity item cards */
+html.light div[class*="bg-white/5"][class*="border-white/10"][class*="rounded-lg"],
+html.minimalist div[class*="bg-white/5"][class*="border-white/10"][class*="rounded-lg"] {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+html.light div[class*="bg-white/5"][class*="border-white/10"]:hover,
+html.minimalist div[class*="bg-white/5"][class*="border-white/10"]:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Activity description text */
+html.light .text-white\/90,
+html.minimalist .text-white\/90 {
+  color: #1e293b !important;
+}
+
+/* Activity meta info text */
+html.light .text-white\/50,
+html.minimalist .text-white\/50 {
+  color: #64748b !important;
+}
+
+html.light .text-white\/70,
+html.minimalist .text-white\/70 {
+  color: #475569 !important;
+}
+
+/* Activity badges - action colors */
+html.light .text-green-400,
+html.minimalist .text-green-400 {
+  color: #16a34a !important;
+}
+
+html.light .bg-green-500\/10,
+html.minimalist .bg-green-500\/10 {
+  background: rgba(34, 197, 94, 0.15) !important;
+}
+
+html.light .border-green-500\/30,
+html.minimalist .border-green-500\/30 {
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+html.light .text-blue-400,
+html.minimalist .text-blue-400 {
+  color: #2563eb !important;
+}
+
+html.light .bg-blue-500\/10,
+html.minimalist .bg-blue-500\/10 {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+html.light .border-blue-500\/30,
+html.minimalist .border-blue-500\/30 {
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+html.light .text-red-400,
+html.minimalist .text-red-400 {
+  color: #dc2626 !important;
+}
+
+html.light .bg-red-500\/10,
+html.minimalist .bg-red-500\/10 {
+  background: rgba(239, 68, 68, 0.15) !important;
+}
+
+html.light .border-red-500\/30,
+html.minimalist .border-red-500\/30 {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+html.light .text-purple-400,
+html.minimalist .text-purple-400 {
+  color: #9333ea !important;
+}
+
+html.light .bg-purple-500\/10,
+html.minimalist .bg-purple-500\/10 {
+  background: rgba(168, 85, 247, 0.15) !important;
+}
+
+html.light .border-purple-500\/30,
+html.minimalist .border-purple-500\/30 {
+  border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+/* Role badges */
+html.light .bg-purple-500\/20,
+html.minimalist .bg-purple-500\/20 {
+  background: rgba(168, 85, 247, 0.15) !important;
+}
+
+html.light .text-purple-300,
+html.minimalist .text-purple-300 {
+  color: #9333ea !important;
+}
+
+html.light .bg-blue-500\/20,
+html.minimalist .bg-blue-500\/20 {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+html.light .text-blue-300,
+html.minimalist .text-blue-300 {
+  color: #2563eb !important;
+}
+
+/* Filter panel background */
+html.light div[class*="bg-white/5"][class*="border-white/10"].space-y-2,
+html.minimalist div[class*="bg-white/5"][class*="border-white/10"].space-y-2 {
+  background: rgba(248, 250, 252, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Loader icon */
+html.light .animate-spin,
+html.minimalist .animate-spin {
+  color: #3b82f6 !important;
+}
+
+/* Empty state icon */
+html.light .text-white\/30,
+html.minimalist .text-white\/30 {
+  color: #cbd5e1 !important;
+}
+
+/* ============================
+   27. GLOBAL BG-WHITE/5 FIXES
+   ============================ */
+
+/* Any element with bg-white/5 that's NOT already covered */
+html.light [class*="bg-white/5"]:not(input):not(select):not(button):not([class*="bg-white/10"]),
+html.minimalist [class*="bg-white/5"]:not(input):not(select):not(button):not([class*="bg-white/10"]) {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Border white variants */
+html.light [class*="border-white/10"],
+html.minimalist [class*="border-white/10"] {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+html.light [class*="border-white/20"],
+html.minimalist [class*="border-white/20"] {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+html.light [class*="border-white/30"],
+html.minimalist [class*="border-white/30"] {
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Text white variants - comprehensive */
+html.light .text-white\/40,
+html.minimalist .text-white\/40 {
+  color: #94a3b8 !important;
+}
+
+html.light .text-white\/60,
+html.minimalist .text-white\/60 {
+  color: #64748b !important;
+}
+
+html.light .text-white\/80,
+html.minimalist .text-white\/80 {
+  color: #475569 !important;
+}
+
+/* Specific text color overrides for colored text */
+html.light .text-green-300,
+html.minimalist .text-green-300 {
+  color: #16a34a !important;
+}
+
+html.light .text-blue-200\/70,
+html.minimalist .text-blue-200\/70 {
+  color: #64748b !important;
+}
+
+html.light .text-indigo-300,
+html.minimalist .text-indigo-300 {
+  color: #6366f1 !important;
+}
+
+/* Hover background white variants */
+html.light .hover\:bg-white\/5:hover,
+html.minimalist .hover\:bg-white\/5:hover {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light .hover\:bg-white\/15:hover:not(button),
+html.minimalist .hover\:bg-white\/15:hover:not(button) {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Date inputs in light theme */
+html.light input[type="date"],
+html.light input[type="time"],
+html.light input[type="datetime-local"],
+html.minimalist input[type="date"],
+html.minimalist input[type="time"],
+html.minimalist input[type="datetime-local"] {
+  color-scheme: light;
+}
+
+/* Select options in light theme - force dark bg for dropdown */
+html.light select option,
+html.minimalist select option {
+  background: white;
+  color: #1e293b;
+}
+
+/* ============================
+   END OF THEME OPTIMIZATION
+   ============================ */

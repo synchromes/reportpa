@@ -1,0 +1,64 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma
+prisma/migrations
+
+# temporary files and documentation (except README.md and WHATSAPP-AUTO-EXPORT-SETUP.md)
+*.txt
+*.sql
+*.bat
+!generate-secret.bat
+*.pdf
+/public/temp/
+/New folder/
+
+# development documentation (keep only essential ones)
+*-FEATURE.md
+*-FIX.md
+*-COMPLETE.md
+*-SUMMARY.md
+*-GUIDE.md
+CHANGELOG.md
+STATUS.md
+QUICKSTART.md
+PHASE-*.md
+TEST-*.md
+THEME-*.md
+EXPORT-*.md
+!README.md
+!WHATSAPP-AUTO-EXPORT-SETUP.md
+!VPS-INSTALLATION.md
+!DEPLOYMENT-GUIDE.md

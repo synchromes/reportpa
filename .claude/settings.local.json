@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsx:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(if [ -f .env ])",
+      "Bash(then echo \"✓ .env file exists\")",
+      "Bash(else echo \"✗ .env file missing\")",
+      "Bash(fi)",
+      "Bash(npx prisma:*)",
+      "Bash(npm audit:*)",
+      "Bash(npm update:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm outdated:*)",
+      "Bash(git add:*)",
+      "Bash(git reset:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nProduction-ready: Security fixes, VPS deployment scripts, and optimizations\n\n🔒 CRITICAL SECURITY FIXES:\n- Add authentication to WhatsApp API routes (test-connection, test-send, send-image)\n- Add Bearer token auth to auto-export endpoint for cron jobs\n- Fix file upload security: use MIME type for extension validation\n\n✅ TYPE SAFETY & NEXT.JS 15 FIXES:\n- Fix params type for Next.js 15 (Promise<{}> instead of {})\n- Fix all TypeScript compilation errors\n- Add proper null handling for optional fields\n- Update session.user property references\n\n📦 PACKAGE UPDATES:\n- Update next-auth: 4.24.11 → 4.24.13 (fix CVE)\n- Update 33 packages (@prisma/client, axios, puppeteer, etc.)\n- All dependencies now up-to-date and secure\n\n🔐 INPUT VALIDATION IMPROVEMENTS:\n- Add numeric validation for report creation (power, temperature)\n- Add time format validation for WhatsApp export settings\n- Prevent NaN values in database\n\n🚀 VPS DEPLOYMENT SCRIPTS:\n- Add setup-vps.sh: Complete VPS setup automation\n- Add quick-deploy.sh: One-command deploy from local\n- Add monitor.sh: System monitoring dashboard\n- Add seed-production.sh: Production database seeding\n- Add generate-secret scripts: NEXTAUTH_SECRET generator\n- Create comprehensive VPS-INSTALLATION.md guide\n- Create detailed DEPLOYMENT-GUIDE.md documentation\n\n🧹 PROJECT CLEANUP:\n- Remove 40+ temporary documentation files\n- Remove temporary files (txt, pdf, bat, sql)\n- Clean up temp folders\n- Update .gitignore with better patterns\n\n✨ OPTIMIZATIONS:\n- Production build successful (31 pages)\n- Database schema validated\n- All error handling reviewed\n- Security vulnerabilities addressed\n\n📚 DOCUMENTATION:\n- Complete VPS installation guide\n- Deployment procedures and troubleshooting\n- Monitoring and maintenance guides\n- Emergency procedures checklist\n\n🎉 Generated with Claude Code (https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
